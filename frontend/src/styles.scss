@@ -1,0 +1,100 @@
+:root {
+  --color-brand: #0d6efd;
+  --color-brand-deep: #0b3b91;
+  --color-accent: #f59e0b;
+  --color-ink: #142033;
+  --color-muted: #58667f;
+  --color-surface: #ffffff;
+  --color-danger: #d64c5c;
+  --font-display: 'Sora', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: #eef3f8;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-display);
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+.button-secondary {
+  min-height: 3rem;
+  padding: 0.85rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-brand), var(--color-brand-deep));
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+button:hover,
+.button-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(13, 110, 253, 0.16);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.button-secondary {
+  background: rgba(37, 53, 81, 0.08);
+  color: var(--color-ink);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(37, 53, 81, 0.14);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  font: inherit;
+  background: #fbfcff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(13, 110, 253, 0.12);
+  border-color: rgba(13, 110, 253, 0.4);
+}
+
+a {
+  color: var(--color-brand);
+}

@@ -1,0 +1,115 @@
+.form-shell {
+  display: grid;
+  place-items: center;
+}
+
+.form-card {
+  width: min(100%, 860px);
+  padding: clamp(1.3rem, 4vw, 2rem);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(37, 53, 81, 0.08);
+  box-shadow: 0 18px 40px rgba(37, 53, 81, 0.08);
+}
+
+.form-card__eyebrow {
+  margin: 0;
+  color: var(--color-brand);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+.form-card h2 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.form-card__copy {
+  margin: 0 0 1.2rem;
+  color: var(--color-muted);
+}
+
+.employee-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.employee-form label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.employee-form__wide {
+  grid-column: 1 / -1;
+}
+
+.photo-preview {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 20px;
+  background: #f8fbff;
+}
+
+.photo-preview img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.photo-preview p {
+  color: var(--color-muted);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.form-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 53, 81, 0.12);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.feedback-banner {
+  margin: 0 0 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: rgba(13, 110, 253, 0.08);
+}
+
+.feedback-banner--error {
+  background: rgba(214, 76, 92, 0.12);
+  color: var(--color-danger);
+}
+
+@media (max-width: 760px) {
+  .employee-form {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-preview {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,55 @@
+<section class="detail-shell">
+  @if (loading()) {
+    <div class="detail-card">Loading employee details...</div>
+  } @else if (errorMessage()) {
+    <div class="detail-card detail-card--error">{{ errorMessage() }}</div>
+  } @else if (employee(); as currentEmployee) {
+    <article class="detail-card">
+      <div class="detail-header">
+        <div class="detail-profile">
+          <img
+            [src]="currentEmployee.employee_photo || 'https://placehold.co/120x120?text=EMP'"
+            [alt]="currentEmployee.first_name + ' ' + currentEmployee.last_name"
+          />
+          <div>
+            <p class="detail-header__eyebrow">Employee profile</p>
+            <h2>{{ currentEmployee.first_name }} {{ currentEmployee.last_name }}</h2>
+            <p>{{ currentEmployee.designation }} in {{ currentEmployee.department }}</p>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <a routerLink="/employees">Back to List</a>
+          <a class="primary-link" [routerLink]="['/employees', currentEmployee.id, 'edit']">Edit Employee</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <article>
+          <span>Email</span>
+          <strong>{{ currentEmployee.email }}</strong>
+        </article>
+        <article>
+          <span>Gender</span>
+          <strong>{{ currentEmployee.gender }}</strong>
+        </article>
+        <article>
+          <span>Salary</span>
+          <strong>{{ currentEmployee.salary | currency: 'CAD' : 'symbol' : '1.0-0' }}</strong>
+        </article>
+        <article>
+          <span>Date of Joining</span>
+          <strong>{{ currentEmployee.date_of_joining | date }}</strong>
+        </article>
+        <article>
+          <span>Employee ID</span>
+          <strong>{{ currentEmployee.id }}</strong>
+        </article>
+        <article>
+          <span>Last Updated</span>
+          <strong>{{ currentEmployee.updated_at | date: 'medium' }}</strong>
+        </article>
+      </div>
+    </article>
+  }
+</section>

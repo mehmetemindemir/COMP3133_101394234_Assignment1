@@ -1,0 +1,92 @@
+<section class="form-shell">
+  <article class="form-card">
+    <p class="form-card__eyebrow">Employee editor</p>
+    <h2>{{ pageTitle() }}</h2>
+ 
+
+    @if (errorMessage()) {
+      <p class="feedback-banner feedback-banner--error">{{ errorMessage() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="feedback-banner">Loading employee data...</p>
+    } @else {
+      <form class="employee-form" [formGroup]="form" (ngSubmit)="submit()">
+        <label>
+          First Name
+          <input type="text" formControlName="first_name" />
+        </label>
+
+        <label>
+          Last Name
+          <input type="text" formControlName="last_name" />
+        </label>
+
+        <label>
+          Email
+          <input type="email" formControlName="email" />
+        </label>
+
+        <label>
+          Gender
+          <select formControlName="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Designation
+          <input type="text" formControlName="designation" />
+        </label>
+
+        <label>
+          Department
+          <input type="text" formControlName="department" />
+        </label>
+
+        <label>
+          Salary
+          <input type="number" min="1000" step="100" formControlName="salary" />
+        </label>
+
+        <label>
+          Date of Joining
+          <input type="date" formControlName="date_of_joining" />
+        </label>
+
+        <label class="employee-form__wide">
+          Profile Photo URL
+          <input type="url" formControlName="employee_photo" placeholder="https://example.com/photo.jpg" />
+        </label>
+
+        <label class="employee-form__wide">
+          Or upload an image
+          <input type="file" accept="image/*" (change)="handlePhotoFileSelection($event)" />
+        </label>
+
+        @if (form.get('employee_photo')?.value || photoPreview()) {
+          <div class="photo-preview employee-form__wide">
+            <img
+              [src]="photoPreview() || form.get('employee_photo')?.value || 'https://placehold.co/120x120?text=EMP'"
+              alt="Employee preview"
+            />
+            <div>
+              <strong>Preview</strong>
+              <p>The image string is saved directly into the GraphQL `employee_photo` field.</p>
+              <button type="button" class="button-secondary" (click)="removePhoto()">Remove photo</button>
+            </div>
+          </div>
+        }
+
+        <div class="form-actions employee-form__wide">
+          <a routerLink="/employees">Cancel</a>
+          <button type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving...' : isEditMode() ? 'Update Employee' : 'Add Employee' }}
+          </button>
+        </div>
+      </form>
+    }
+  </article>
+</section>

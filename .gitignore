@@ -39,5 +39,6 @@ Thumbs.db
 
 # misc
 .cache/
+.npm-cache/
 tmp/
 temp/

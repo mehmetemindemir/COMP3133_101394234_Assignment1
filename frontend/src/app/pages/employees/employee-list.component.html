@@ -1,0 +1,101 @@
+<section class="page-section">
+  <div class="section-heading">
+    <div>
+      <p class="section-heading__eyebrow">Employee </p>
+    </div>
+
+    <a class="primary-link" routerLink="/employees/new">Add Employee</a>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span>Total Employees</span>
+      <strong>{{ employeeCount() }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Departments</span>
+      <strong>{{ departmentCount() }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Average Salary</span>
+      <strong>{{ averageSalary() | currency: 'CAD' : 'symbol' : '1.0-0' }}</strong>
+    </article>
+  </div>
+
+  <form class="search-card" [formGroup]="searchForm" (ngSubmit)="applyFilters()">
+    <label>
+      Designation
+      <input type="text" formControlName="designation" placeholder="Developer, Manager, Designer..." />
+    </label>
+
+    <label>
+      Department
+      <input type="text" formControlName="department" placeholder="Engineering, Sales, HR..." />
+    </label>
+
+    <div class="search-card__actions">
+      <button type="submit">Search</button>
+      <button type="button" class="button-secondary" (click)="clearFilters()">Reset</button>
+    </div>
+  </form>
+
+  @if (errorMessage()) {
+    <p class="feedback-banner feedback-banner--error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <div class="panel loading-panel">Loading employees...</div>
+  } @else if (!employees().length) {
+    <div class="panel empty-panel">
+      <h3>No employees found</h3>
+    </div>
+  } @else {
+    <div class="table-panel">
+      <div class="employee-table employee-table--header">
+        <span>Employee</span>
+        <span>Role</span>
+        <span>Department</span>
+        <span>Salary</span>
+        <span>Actions</span>
+      </div>
+
+      @for (employee of employees(); track trackById($index, employee)) {
+        <article class="employee-table employee-row">
+          <div class="employee-identity">
+            <img
+              [src]="employee.employee_photo || 'https://placehold.co/80x80?text=EMP'"
+              [alt]="employee.first_name + ' ' + employee.last_name"
+            />
+            <div>
+              <strong>{{ employee.first_name }} {{ employee.last_name }}</strong>
+              <span>{{ employee.email }}</span>
+            </div>
+          </div>
+
+          <div class="employee-field">
+            <strong>{{ employee.designation }}</strong>
+            <span>{{ employee.gender }}</span>
+          </div>
+
+          <div class="employee-field">
+            <strong>{{ employee.department }}</strong>
+            <span>Joined {{ employee.date_of_joining | date }}</span>
+          </div>
+
+          <div class="employee-field">
+            <strong>{{ employee.salary | currency: 'CAD' : 'symbol' : '1.0-0' }}</strong>
+            <span>ID: {{ employee.id }}</span>
+          </div>
+
+          <div class="row-actions">
+            <a [routerLink]="['/employees', employee.id]">View</a>
+            <a [routerLink]="['/employees', employee.id, 'edit']">Update</a>
+            <button type="button" class="button-danger" (click)="deleteEmployee(employee)" [disabled]="deletingId() === employee.id">
+              {{ deletingId() === employee.id ? 'Deleting...' : 'Delete' }}
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

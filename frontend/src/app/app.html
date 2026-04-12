@@ -1,0 +1,41 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/">
+      <span class="brand__eyebrow">COMP 3133</span>
+      <span class="brand__title">EmployeeHub GraphQL</span>
+    </a>
+
+    <nav class="topbar__nav">
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/employees" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+          Employees
+        </a>
+        <a routerLink="/employees/new" routerLinkActive="is-active">Add Employee</a>
+        <button type="button" class="logout-button" (click)="logout()">
+          Logout
+        </button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="is-active">Login</a>
+        <a routerLink="/signup" routerLinkActive="is-active">Signup</a>
+      }
+    </nav>
+  </header>
+
+  <main class="page-frame">
+    
+      
+
+      @if (auth.currentUser(); as user) {
+        <section class="hero-card">
+        <div class="hero-card__user">
+          <span class="hero-card__label">Signed in as</span>
+          <strong>{{ user.username }}</strong>
+          <span>{{ user.email }}</span>
+        </div>
+        </section>
+      }
+    
+
+    <router-outlet />
+  </main>
+</div>

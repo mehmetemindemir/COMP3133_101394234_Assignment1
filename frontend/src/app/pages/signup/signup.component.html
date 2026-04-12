@@ -1,0 +1,51 @@
+<section class="auth-layout">
+  <article class="auth-card">
+    <p class="auth-card__eyebrow">New account</p>
+    
+
+    @if (errorMessage()) {
+      <p class="status-banner status-banner--error">{{ errorMessage() }}</p>
+    }
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Username
+        <input type="text" formControlName="username" placeholder="Choose a username" autocomplete="username" />
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <small>Username must be at least 3 characters.</small>
+        }
+      </label>
+
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="name@example.com" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small>Please enter a valid email address.</small>
+        }
+      </label>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="At least 6 characters" autocomplete="new-password" />
+      </label>
+
+      <label>
+        Confirm Password
+        <input type="password" formControlName="confirmPassword" placeholder="Repeat your password" autocomplete="new-password" />
+      </label>
+
+      @if (form.errors?.['passwordMismatch'] && form.touched) {
+        <small class="status-text">Passwords do not match.</small>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Creating account...' : 'Signup' }}
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Already registered?
+      <a routerLink="/login">Sign in here</a>
+    </p>
+  </article>
+</section>

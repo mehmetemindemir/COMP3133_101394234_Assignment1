@@ -1,0 +1,42 @@
+<section class="auth-layout">
+  <article class="auth-card">
+    <p class="auth-card__eyebrow">Welcome back</p>
+    <h2>Sign in to manage your employee</h2>
+    
+
+    @if (successMessage()) {
+      <p class="status-banner status-banner--success">{{ successMessage() }}</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="status-banner status-banner--error">{{ errorMessage() }}</p>
+    }
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Username or Email
+        <input type="text" formControlName="usernameOrEmail" placeholder="matt or matt@example.com" autocomplete="username" />
+        @if (form.controls.usernameOrEmail.touched && form.controls.usernameOrEmail.invalid) {
+          <small>Please enter your username or email.</small>
+        }
+      </label>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="At least 6 characters" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small>Password must be at least 6 characters long.</small>
+        }
+      </label>
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Need an account?
+      <a routerLink="/signup">Create one here</a>
+    </p>
+  </article>
+</section>
